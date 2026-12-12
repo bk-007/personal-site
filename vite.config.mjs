@@ -4,6 +4,8 @@ import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
+  // Keep archived pages and social cards out of the published site.
+  publicDir: false,
   plugins: [
     sites(),
     cloudflare({ viteEnvironment: { name: 'server' } }),
