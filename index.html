@@ -4,44 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bryce Koning</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23ffae79'/%3E%3C/svg%3E">
 <meta name="description" content="Connect with Bryce Koning on LinkedIn.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff8811'/%3E%3C/svg%3E">
 <style>
-body { margin:0; background:#f5ceb0; color:#102337 }
-picture, img { position:fixed; inset:0; width:100%; height:100%; z-index:-1 }
-main { text-align:center; padding-top:16svh }
-h1 { font:normal min(12vw,17svh)/1 Georgia,serif; letter-spacing:-.07em; margin:0 0 4svh; padding-right:.07em }
-em { font-weight:normal }
+body {
+  margin:0; min-height:100vh; min-height:100svh; display:grid; place-items:center;
+  color:#fafafa; font-family:Arial,sans-serif;
+  background:radial-gradient(ellipse at 53% 36%,#2c1b0f,transparent 43%),#090909;
+}
+body::before {
+  content:""; position:fixed; inset:0; pointer-events:none;
+  background:radial-gradient(#ffffff21 .85px,transparent 1px) center / 24px 24px;
+  mask-image:radial-gradient(ellipse,#000,transparent 85%);
+}
+main { position:relative; text-align:center; padding:24px 0 }
+#chain {
+  width:min(92vw,56svh,510px); aspect-ratio:52/42; margin:auto;
+  filter:drop-shadow(0 20px 16px #0009);
+}
+h1 { font-size:clamp(39px,min(11vw,8svh),80px); letter-spacing:-.075em; margin:.16em 0 .52em }
 a {
   display:inline-flex; align-items:center; gap:12px; padding:17px 25px;
-  border-radius:40px; background:#102337; color:white; text-decoration:none;
-  font:500 17px Arial,sans-serif; transition:background .25s;
+  border-radius:15px; background:linear-gradient(#ffa333,#ff8210); color:#160d03;
+  box-shadow:inset 0 1px #ffcb80,0 3px #a84400,0 8px 36px #ff79001c;
+  text-decoration:none; font:bold 18px Arial,sans-serif; letter-spacing:-.04em;
 }
-a:hover { background:#284561 }
-a:focus-visible { outline:3px solid; outline-color:#102337; outline-offset:5px }
-svg { width:19px; transition:transform .3s }
-a:hover svg { transform:translate(2px,-2px) }
-@media(max-aspect-ratio:4/5){
-  main { padding-top:10svh }
-  h1 { font-size:min(24vw,12svh); line-height:.91 }
-  em { display:block }
-}
-@media(prefers-reduced-motion:no-preference){
-  img { animation:drift 22s ease-in-out infinite alternate }
-  @keyframes drift { to { transform:scale(1.045) } }
-}
+a:hover { filter:brightness(1.13) }
+a:active { transform:translateY(2px) }
+a:focus-visible { outline:2px solid white; outline-offset:6px }
+a svg { width:19px; margin-left:14px }
 </style>
 </head>
 <body>
-<picture>
-  <source media="(max-aspect-ratio: 4/5)" srcset="./portrait.webp">
-  <img src="./lake.webp" alt="">
-</picture>
 <main>
-  <h1>Bryce <em>Koning</em></h1>
+  <div id="chain" aria-hidden="true"></div>
+  <h1>Bryce Koning</h1>
   <a href="https://www.linkedin.com/in/brycek">LinkedIn
-    <svg aria-hidden="true" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M4 16 16 4M4 4h12v12"/></svg>
+    <svg aria-hidden="true" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 16 16 4M4 4h12v12"/></svg>
   </a>
 </main>
+<script type="module">
+import lottie from 'lottie-web/build/player/lottie_light.js';
+import animationData from './chain.json';
+
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const chain = lottie.loadAnimation({
+  container: document.querySelector('#chain'),
+  renderer: 'svg',
+  animationData,
+  autoplay: !motion.matches,
+  loop: true
+});
+motion.addEventListener('change', () => motion.matches ? chain.pause() : chain.play());
+</script>
 </body>
 </html>
