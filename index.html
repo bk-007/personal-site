@@ -43,19 +43,6 @@ a svg { width:19px; margin-left:14px }
     <svg aria-hidden="true" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 16 16 4M4 4h12v12"/></svg>
   </a>
 </main>
-<script type="module">
-import lottie from 'lottie-web/build/player/lottie_light.js';
-import animationData from './chain.json';
-
-const motion = matchMedia('(prefers-reduced-motion: reduce)');
-const chain = lottie.loadAnimation({
-  container: document.querySelector('#chain'),
-  renderer: 'svg',
-  animationData,
-  autoplay: !motion.matches,
-  loop: true
-});
-motion.addEventListener('change', () => motion.matches ? chain.pause() : chain.play());
-</script>
+<script type="module" src="./chain.bundle.js"></script>
 </body>
 </html>
