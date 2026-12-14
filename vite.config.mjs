@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { cloudflare } from '@cloudflare/vite-plugin';
 import { sites } from '@openai/sites-vite-plugin';
 import { resolve } from 'node:path';
@@ -7,7 +8,7 @@ export default defineConfig({
   // Keep archived pages and social cards out of the published site.
   publicDir: false,
   plugins: [
-    sites(),
+    existsSync(resolve(import.meta.dirname, '.openai/hosting.json')) && sites(),
     cloudflare({ viteEnvironment: { name: 'server' } }),
   ],
   environments: {

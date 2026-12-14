@@ -2,253 +2,46 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A holiday postcard with softly falling snow, a glowing fir and a cabin in the woods.">
-<title>Silent Night — A winter postcard</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f54b1c'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bryce Koning</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23ffae79'/%3E%3C/svg%3E">
+<meta name="description" content="Connect with Bryce Koning on LinkedIn.">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper,#091d30);color:var(--ink,#24241e);font:12px monospace}
-main{height:100vh;height:100svh;min-height:530px;position:relative;display:flex;flex-direction:column;padding:0 5vw}
-header,footer,nav,button,span{display:flex;align-items:center}
-header,footer{justify-content:space-between;letter-spacing:.1em}
-header{height:10%;border-bottom:1px solid}
-span{gap:12px}
-header svg{width:38px}
-svg{width:19px;fill:none;stroke:currentColor;stroke-width:1.6}
-section{position:relative;flex:1}
-canvas{position:absolute;width:100%;height:100%;inset:0}
-h1{position:relative;text-align:center;font:italic min(13vw,17vh)/1 Georgia,serif;letter-spacing:-.055em;margin:5vh 0 0;pointer-events:none}
-footer{height:max(85px,13%);border-top:1px solid}
-nav{gap:9px}
-button{cursor:pointer;color:inherit;background:transparent;border:1px solid;border-radius:40px;height:46px;padding:0 19px;gap:10px;font:15px Arial,sans-serif}
-button:last-child{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-button:hover{box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--ink)}
-button:first-child{width:46px;justify-content:center;padding:0}
-i{background:var(--sun);width:15px;height:15px;border-radius:50%}
-@media(max-width:680px){
-body{font-size:10px}header svg{width:28px}h1{font-size:16vw;margin-top:6vh}
-footer{height:120px;flex-direction:column;padding:16px 0 23px}
-button{padding:0 13px;font-size:14px;gap:7px}nav{gap:6px}
+body { margin:0; background:#f5ceb0; color:#102337 }
+picture, img { position:fixed; inset:0; width:100%; height:100%; z-index:-1 }
+main { text-align:center; padding-top:16svh }
+h1 { font:normal min(12vw,17svh)/1 Georgia,serif; letter-spacing:-.07em; margin:0 0 4svh; padding-right:.07em }
+em { font-weight:normal }
+a {
+  display:inline-flex; align-items:center; gap:12px; padding:17px 25px;
+  border-radius:40px; background:#102337; color:white; text-decoration:none;
+  font:500 17px Arial,sans-serif; transition:background .25s;
+}
+a:hover { background:#284561 }
+a:focus-visible { outline:3px solid; outline-color:#102337; outline-offset:5px }
+svg { width:19px; transition:transform .3s }
+a:hover svg { transform:translate(2px,-2px) }
+@media(max-aspect-ratio:4/5){
+  main { padding-top:10svh }
+  h1 { font-size:min(24vw,12svh); line-height:.91 }
+  em { display:block }
+}
+@media(prefers-reduced-motion:no-preference){
+  img { animation:drift 22s ease-in-out infinite alternate }
+  @keyframes drift { to { transform:scale(1.045) } }
 }
 </style>
 </head>
 <body>
+<picture>
+  <source media="(max-aspect-ratio: 4/5)" srcset="./portrait.webp">
+  <img src="./lake.webp" alt="">
+</picture>
 <main>
-<header><span><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M18 0v24M7 6l22 12M7 18L29 6M14 3l4 4 4-4M14 21l4-4 4 4"/></svg>WINTER POSTCARDS</span>HAPPY HOLIDAYS</header>
-<section>
-<canvas aria-label="A decorated evergreen beside a cozy cabin in a snowy forest"></canvas>
-<h1>Silent Night</h1>
-</section>
-<footer>
-<output>POSTCARD № 001</output>
-<nav aria-label="Landscape controls">
-<button id="motion" aria-label="Pause"><svg viewBox="0 0 20 20"><path d="M7 4v12m6-12v12" stroke-width="3"/></svg></button>
-<button id="light" title="Change palette"><i></i><bdi>Noël</bdi></button>
-<button id="next"><svg viewBox="0 0 20 20"><path d="M2 5h2c6 0 6 10 12 10h2m-4-4 4 4-4 4M2 15h2q2 0 4-3m4-4q2-3 4-3h2m-4-4 4 4-4 4"/></svg>New view</button>
-</nav>
-</footer>
+  <h1>Bryce <em>Koning</em></h1>
+  <a href="https://www.linkedin.com/in/brycek">LinkedIn
+    <svg aria-hidden="true" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M4 16 16 4M4 4h12v12"/></svg>
+  </a>
 </main>
-<script>
-const canvas = document.querySelector('canvas')
-const ctx = canvas.getContext('2d')
-const motion = document.querySelector('#motion')
-const palettes = [
-  ['Noël','#091d30','#fff3d6','#ffbf60','#416686','#c7e6ef','#102f40'],
-  ['Berry','#291631','#ffeccd','#ff8888','#ad5972','#ffe3e3','#40213d'],
-  ['Pine','#062823','#fff9dd','#97dfbf','#368680','#cbefe3','#0a3735'],
-  ['Frost','#141633','#fff4ef','#bcadff','#726ca8','#e0e1ff','#24254b']
-]
-let palette = 0, view = 1, time = 0, last = 0, width, height
-let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches
-const {sin, cos, PI} = Math
-const scene=document.createElement('canvas')
-const c=scene.getContext('2d')
-let flakes=[]
-function paint(){
-  const [,night,cream,,sky,snow,fir]=palettes[palette]
-  let seed=view*777
-  const random=()=> (seed=seed*16807%2147483647)/2147483647
-  const w=width,h=height,u=Math.min(w/760,h/480)
-  function dot(x,y,r,color){
-    c.fillStyle=color
-    c.beginPath()
-    c.arc(x,y,r,0,2*PI)
-    c.fill()
-  }
-  function halo(x,y,r,color){
-    const g=c.createRadialGradient(x,y,0,x,y,r)
-    g.addColorStop(0,color)
-    g.addColorStop(1,color.slice(0,7)+'00')
-    dot(x,y,r,g)
-  }
-  function shape(color,...points){
-    c.beginPath()
-    for(let i=0;i<points.length;i+=2)c.lineTo(points[i],points[i+1])
-    c.fillStyle=color
-    c.fill()
-  }
-  function star(x,y,r,color){
-    const pts=[]
-    for(let i=0;i<10;i++){
-      const a=i*PI/5,d=i%2?r*.42:r
-      pts.push(x+sin(a)*d,y-cos(a)*d)
-    }
-    shape(color,...pts)
-  }
-  const gradient=c.createLinearGradient(0,0,0,h*.74)
-  gradient.addColorStop(0,night)
-  gradient.addColorStop(1,sky)
-  c.fillStyle=gradient
-  c.fillRect(0,0,w,h)
-  for(let i=0;i<w*h/1500;i++){
-    const x=random()*w,y=random()*h*.6
-    if(i%16===0)star(x,y,2+random()*3,cream)
-    else dot(x,y,random()+.25,cream+'aa')
-  }
-  function pine(x,y,size,color,lit=false){
-    c.save()
-    c.translate(x,y)
-    c.scale(size/200,size/200)
-    c.fillStyle=color
-    c.fillRect(-5,-36,10,36)
-    for(let j=5;j>=0;j--){
-      const r=22+j*9,b=-141+j*25
-      shape(color,0,b-59-j*5,r,b,0,b+7,-r,b)
-      shape(lit?'#ffffff66':'#ffffff29',0,b-59-j*5,-r,b,-r*.46,b-10,-r*.51,b-5)
-      if(lit){
-        for(let i=0;i<j+4;i++){
-          const f=i/(j+3),dx=(f-.5)*r*1.6,dy=b-10+12*sin(f*PI)
-          const bulb=['#ffe592','#ff6451','#fffad8','#73e1ce'][(i+j)%4]
-          halo(dx,dy,12,bulb+'aa')
-          dot(dx,dy,3,bulb)
-        }
-      }
-    }
-    if(lit){
-      halo(0,-201,44,'#ffbc4299')
-      star(0,-201,16,'#ffdf82')
-    }
-    c.restore()
-  }
-  for(let j=0;j<3;j++){
-    const phase=random()*6
-    const base=x=>h*(.55+.075*j+.055*sin(x*6/w+phase)+.02*cos(x*13/w+phase))
-    c.globalAlpha=.38+j*.28
-    for(let x=-10;x<w+15;x+=u*(5+random()*12)){
-      pine(x,base(x)+5,u*(15+random()*55+j*17),fir)
-    }
-    const pts=[0,h]
-    for(let x=0;x<=w+4;x+=4)pts.push(x,base(x))
-    shape(j===2?snow:sky,...pts,w,h)
-    c.globalAlpha=1
-  }
-  function drift(y,amp,phase,color){
-    const pts=[0,h]
-    for(let x=0;x<w+5;x+=5)pts.push(x,h*y+amp*u*sin(x*6/w+phase))
-    shape(color,...pts,w,h)
-  }
-  drift(.76,12,view,snow)
-  const side=view%2?1:-1
-  const ground=h*.78
-  c.save()
-  c.translate(w/2,ground)
-  c.scale(side*u,u)
-  // Cabin and its reflection on the snow
-  c.translate(-136,0)
-  halo(0,0,100,'#ffcd7599')
-  c.fillStyle='#743e36'
-  c.fillRect(-79,-78,163,78)
-  shape('#a94a39',-85,0,-85,-73,-31,-132,23,-73,23,0)
-  c.fillStyle='#67383a'
-  c.fillRect(41,-151,20,61)
-  c.fillStyle=cream
-  c.fillRect(38,-155,26,8)
-  shape(fir,-31,-135,56,-135,103,-70,18,-70)
-  shape(cream,-100,-73,-32,-146,57,-146,104,-81,15,-81,-32,-126,-91,-65)
-  c.fillStyle=fir
-  c.fillRect(-45,-45,28,45)
-  for(const [x,y] of [[-64,-32],[1,-32],[55,-34],[-31,-82]]){
-    halo(x,y,37,'#ffaa35cc')
-    c.fillStyle='#ffdf89'
-    for(const i of [-9,1])for(const j of [-11,1])c.fillRect(x+i,y+j,8,10)
-  }
-  for(let i=0;i<16;i++)dot(-94+i*8,-69-Math.min(i,15-i)*8,2.3,i%2?cream:'#ffbb49')
-  c.restore()
-  pine(w/2+side*116*u,ground+12*u,Math.min(h*.45,273*u),fir,true)
-  drift(.84,16,1,cream)
-  drift(.90,21,4,snow)
-  drift(.97,18,2,cream)
-  for(const edge of [0,w]){
-    const sign=edge?-1:1
-    pine(edge+sign*94*u,h*.84,155*u,fir)
-    pine(edge+sign*22*u,h*.96,(240+random()*83)*u,night)
-  }
-  flakes=Array.from({length:Math.ceil(w*h/2300)},()=>[random()*w,random()*h,.5+random()**3*2.4])
-}
-function draw(){
-  ctx.drawImage(scene,0,0,width,height)
-  for(const [x,y,r] of flakes){
-    ctx.beginPath()
-    ctx.arc(x+12*sin(time*2+y),(y+time*(48+r*43))%(height+8)-4,r,0,2*PI)
-    ctx.fillStyle='#ffffffbf'
-    ctx.fill()
-  }
-}
-function resize(){
-  width=canvas.clientWidth
-  height=canvas.clientHeight
-  const scale=Math.min(devicePixelRatio,2)
-  canvas.width=width*scale
-  canvas.height=height*scale
-  ctx.scale(scale,scale)
-  scene.width=canvas.width
-  scene.height=canvas.height
-  c.scale(scale,scale)
-  paint()
-  draw()
-}
-function color(){
-  const [name,paper,ink,sun]=palettes[palette]
-  for(const [key,value] of Object.entries({paper,ink,sun}))
-    document.body.style.setProperty('--'+key,value)
-  document.querySelector('bdi').textContent=name
-  resize()
-}
-document.querySelector('#light').onclick=()=>{
-  palette=(palette+1)%palettes.length
-  color()
-}
-document.querySelector('#next').onclick=()=>{
-  view++
-  paint()
-  document.querySelector('output').textContent='POSTCARD № '+String(view).padStart(3,'0')
-  draw()
-}
-let animation
-function frame(now){
-  if(!playing) return
-  if(now-last>=40){
-    time+=Math.min(now-last,80)*.00036
-    last=now
-    draw()
-  }
-  animation=requestAnimationFrame(frame)
-}
-function toggle(){
-  motion.title=playing?'Pause':'Play'
-  motion.setAttribute('aria-label',motion.title)
-  motion.querySelector('path').setAttribute('d',playing?'M7 4v12m6-12v12':'M6 4l9 6-9 6Z')
-  cancelAnimationFrame(animation)
-  if(playing) animation=requestAnimationFrame(frame)
-}
-motion.onclick=()=>{
-  playing=!playing
-  toggle()
-}
-new ResizeObserver(resize).observe(canvas)
-color()
-toggle()
-</script>
 </body>
 </html>
